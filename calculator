@@ -1,0 +1,67 @@
+def main():
+
+    print("=" * 30)
+    print("КАЛЬКУЛЯТОР")
+    print("=" * 30)
+    print("Доступные операции: +, -, *, /")
+    print("Для выхода введите 'q'")
+    print("=" * 30)
+
+    while True:
+        try:
+
+            user_input = input("Введите выражение (например: 2 + 3): ")
+
+            if user_input.lower() == 'q':
+                print("Выход из программы. До свидания!")
+                break
+
+            parts = user_input.split()
+
+            if len(parts) != 3:
+                print("Ошибка! Используйте формат: число оператор число")
+                print("Пример: 5 + 3")
+                print("-" * 30)
+                continue
+
+            try:
+                num1 = float(parts[0])
+                operator = parts[1]
+                num2 = float(parts[2])
+            except ValueError:
+                print("Ошибка! Числа введены неверно")
+                print("-" * 30)
+                continue
+
+            result = None
+
+            if operator == '+':
+                result = num1 + num2
+            elif operator == '-':
+                result = num1 - num2
+            elif operator == '*':
+                result = num1 * num2
+            elif operator == '/':
+                if num2 == 0:
+                    print("Ошибка! Деление на ноль")
+                    print("-" * 30)
+                    continue
+                result = num1 / num2
+            else:
+                print(f"Ошибка! Неизвестный оператор: {operator}")
+                print("Доступные операторы: +, -, *, /")
+                print("-" * 30)
+                continue
+            print(f"Результат: {num1} {operator} {num2} = {result}")
+            print("=" * 30)
+
+        except KeyboardInterrupt:
+            print("\n\nПрограмма прервана пользователем")
+            break
+        except Exception as e:
+            print(f"Произошла неизвестная ошибка: {e}")
+            print("Попробуйте еще раз")
+            print("=" * 30)
+
+if __name__ == "__main__":
+    main()
